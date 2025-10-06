@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhone 17 Pro and iPhone 17 Pro Max - Apple</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Навигация -->
+<nav class="top-nav">
+  <ul>
+    <li><a href="index.html" class="active">iPhone</a></li>
+    <li><a href="jobs.html">Стив Джобс</a></li>
+    <li><a href="cook.html">Тим Кук</a></li>
+  </ul>
+</nav>
+
+<section id="iphone">
+  <h1>iPhone 17 Pro и iPhone 17 Pro Max</h1>
+  <p class="subtitle">Покоряет границы возможного.</p>
+  <div class="iphone-section">
+
+    <!--  17 прошки -->
+    <div class="iphone-card">
+      <img id="proImage" src="silver.png" alt="iPhone 17 Pro" class="iphone-img">
+      <h2>iPhone 17 Pro</h2>
+      <p class="price"> от 1099 $</p>
+      <div class="colors">
+        <div class="color-dot active" style="background:#d9d9d9;" onclick="changeColor('pro','silver',this)"></div>
+        <div class="color-dot" style="background:#ff7b00;" onclick="changeColor('pro','orange',this)"></div>
+        <div class="color-dot" style="background:#022140;" onclick="changeColor('pro','blue',this)"></div>
+      </div>
+      <p id="proColorName" class="color-name">Серебристый</p>
+    </div>
+
+    <!--  17 про максы -->
+    <div class="iphone-card">
+      <img id="proMaxImage" src="silver.png" alt="iPhone 17 Pro Max" class="iphone-img">
+      <h2>iPhone 17 Pro Max</h2>
+      <p class="price"> от 1199 $</p>
+      <div class="colors">
+        <div class="color-dot active" style="background:#d9d9d9;" onclick="changeColor('proMax','silver',this)"></div>
+        <div class="color-dot" style="background:#ff7b00;" onclick="changeColor('proMax','orange',this)"></div>
+        <div class="color-dot" style="background:#022140;" onclick="changeColor('proMax','blue',this)"></div>
+      </div>
+      <p id="proMaxColorName" class="color-name">Серебристый</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © 2025 Apple Inc. Все права защищены.
+</footer>
+
+<script>
+  const colors = {
+    silver: { name: "Серебристый", img: "silver.png" },
+    orange: { name: "Оранжевый", img: "orange.png" },
+    blue: { name: "Синий", img: "blue.png" }
+  };
+
+  function changeColor(model, color, el){
+    const img = model === 'pro' ? document.getElementById('proImage') : document.getElementById('proMaxImage');
+    const name = model === 'pro' ? document.getElementById('proColorName') : document.getElementById('proMaxColorName');
+
+    img.src = colors[color].img;
+    name.textContent = colors[color].name;
+
+    // Подсветка кружочков
+    const dots = el.parentElement.querySelectorAll('.color-dot');
+    dots.forEach(dot => dot.classList.remove('active'));
+    el.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
